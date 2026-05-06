@@ -4,6 +4,7 @@
 #include <sstream>
 #include "bff/mesh/PolygonSoup.h"
 #include "bff/mesh/MeshData.h"
+#include <cstdint>
 
 namespace bff {
 

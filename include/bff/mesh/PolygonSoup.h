@@ -7,6 +7,7 @@
 #include <iostream>
 #include <cmath>
 #include "bff/linear-algebra/Vector.h"
+#include <cstdint>
 
 namespace bff {
 
