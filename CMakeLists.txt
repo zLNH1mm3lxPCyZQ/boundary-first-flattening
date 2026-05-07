@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.1.0)
+cmake_minimum_required(VERSION 3.5)
 project(bff)
 
 option(BFF_BUILD_CLI  "Build BFF command line" ON)
