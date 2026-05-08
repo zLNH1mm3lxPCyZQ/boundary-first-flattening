@@ -4,7 +4,7 @@ project(bff)
 option(BFF_BUILD_CLI  "Build BFF command line" ON)
 option(BFF_BUILD_GUI  "Build BFF GUI"          ON)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # dependencies
@@ -27,6 +27,8 @@ endif()
 # ------------------------------------------------------------------
 set(SuiteSparse_USE_LAPACK_BLAS ON)
 find_package(SuiteSparse QUIET NO_MODULE)  # 1st: Try to locate the *config.cmake file.
+find_package(OpenGL REQUIRED)
+
 if(NOT SuiteSparse_FOUND)
 	set(SuiteSparse_VERBOSE ON)
 	find_package(SuiteSparse REQUIRED) # 2nd: Use FindSuiteSparse.cmake module
@@ -84,5 +86,5 @@ if (BFF_BUILD_GUI)
 
 	add_executable(bff-viewer ${BFF_VIEWER_SOURCES})
 	target_include_directories(bff-viewer PUBLIC ${BFF_VIEWER_INCLUDE_DIRS})
-	target_link_libraries(bff-viewer bff glm nanogui ${NANOGUI_EXTRA_LIBS})
+	target_link_libraries(bff-viewer bff glm nanogui ${NANOGUI_EXTRA_LIBS} OpenGL::GL)
 endif()
