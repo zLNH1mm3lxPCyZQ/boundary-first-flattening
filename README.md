@@ -183,6 +183,23 @@ The command line and GUI applications both optionally support Pixar's [USD](http
 cmake -D BFF_USD_DIR=[PATH_TO_USD_DIR] ..
 ```
 
+
+### Known Issue: nanogui CMake Compatibility
+
+The nanogui submodule requires a manual patch for modern CMake versions:
+
+```bash
+# Before building, apply this one-time fix:
+sed -i 's/cmake_minimum_required(VERSION 2\.[0-9.]*)/cmake_minimum_required(VERSION 3.5)/' \
+    deps/nanogui/resources/bin2c.cmake
+
+# Then build normally:
+./build.sh
+```
+
+**Note:** This is a temporary workaround. Long-term solution is to migrate to the maintained Mitsuba fork of nanogui: https://github.com/mitsuba-renderer/nanogui
+
+
 ## Command Line Interface
 
 The BFF code can be compiled and run independent of the GUI, for easy integration into other software packages / plugins.  To run the command line interface, simply navigate into the directory containing the executable `bff-command-line` and type
